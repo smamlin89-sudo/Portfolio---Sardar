@@ -1,0 +1,356 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sardar Mamlin Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Karla:wght@300;400;500&display=swap">
+<style>
+/* Layout concept: plain and personal. The logo opens the page on its own blue, then a simple left-aligned
+   column of text and photos on deep blue-black, joined by loose hand-drawn lines like the one in the logo. */
+:root {
+  --logo-blue: #71a4bf;   /* from the logo */
+  --logo-gold: #d9c57e;   /* the logo's yellow, toned down */
+  --ink: #0e1822;
+  --ink-raised: #15232f;
+  --mist: #e6e9e9;
+  --soft: #b9c6ce;
+  --serif: "Lora", Georgia, "Times New Roman", serif;
+  --sans: "Karla", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--ink); color: var(--mist);
+  font-family: var(--sans); font-size: 18px; line-height: 1.65; font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--logo-gold); text-underline-offset: 3px; }
+a:hover { color: var(--mist); }
+:focus-visible { outline: 2px solid var(--logo-gold); outline-offset: 3px; }
+.wrap {
+  max-width: 1100px; margin-inline: auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; margin: 0; }
+p { margin: 0 0 1em; }
+.small { font-size: 15px; color: var(--soft); }
+
+/* Hero */
+.hero { background: var(--logo-blue); color: var(--ink); }
+.hero .wrap { padding-block: 20px 28px; }
+.nav { display: flex; justify-content: flex-end; gap: 26px; flex-wrap: wrap; font-size: 16px; }
+.nav a { color: var(--ink); text-decoration: none; font-weight: 500; padding: 4px 0; }
+.nav a:hover { text-decoration: underline; }
+.hero img.logo { display: block; width: min(100%, 860px); height: auto; margin: 0 auto; }
+
+/* hand-drawn dividers */
+.line { display: block; width: 100%; height: 60px; margin-top: clamp(48px, 8vw, 96px); }
+.line path { fill: none; stroke: var(--logo-blue); stroke-width: 1.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+section { padding-top: clamp(40px, 6vw, 72px); }
+
+/* About */
+.intro { max-width: 36em; }
+.intro h1 { font-size: clamp(32px, 5vw, 52px); margin-bottom: 22px; font-style: italic; font-weight: 400; }
+.intro p { font-size: 20px; }
+.two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 80px); margin-top: 48px; }
+.two h2 { font-size: 28px; margin-bottom: 12px; }
+.two ul { margin: 0; padding-left: 1.1em; }
+.two li { margin-bottom: 8px; }
+.two li::marker { color: var(--logo-blue); }
+
+/* Work */
+.work-intro h2 { font-size: clamp(30px, 4.5vw, 46px); font-style: italic; font-weight: 400; margin-bottom: 14px; }
+.work-intro p { max-width: 36em; }
+
+.collection { padding-top: clamp(24px, 4vw, 48px); scroll-margin-top: 16px; }
+.collection header { max-width: 36em; margin-bottom: 28px; }
+.collection h3 { font-size: clamp(30px, 4.6vw, 48px); margin-bottom: 8px; }
+.collection header p { margin-bottom: 0; }
+
+.gallery { display: flex; flex-wrap: wrap; gap: 10px; }
+.gallery::after { content: ""; flex-grow: 10000; }
+.gallery figure { margin: 0; min-width: 0; flex: calc(var(--r) * 100) 1 calc(var(--r) * 240px); }
+.ph { display: block; width: 100%; padding: 0; border: 0; background: var(--ink-raised); cursor: zoom-in; }
+.ph img { display: block; width: 100%; height: auto; }
+
+.solo { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(28px, 6vw, 72px); align-items: end; }
+.solo.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); }
+.solo.flip .ph-wrap { order: 2; }
+.solo header { margin-bottom: 0; }
+
+details.text { margin-top: 28px; max-width: 38em; }
+details.text summary { cursor: pointer; color: var(--logo-gold); text-decoration: underline; text-underline-offset: 3px; width: fit-content; list-style: none; }
+details.text summary::-webkit-details-marker { display: none; }
+details.text summary:hover { color: var(--mist); }
+details.text .when-open { display: none; }
+details.text[open] .when-closed { display: none; }
+details.text[open] .when-open { display: inline; }
+details.text .prose { margin-top: 18px; font-family: var(--serif); font-size: 19px; line-height: 1.7; color: var(--soft); border-left: 2px solid var(--logo-blue); padding-left: 20px; }
+details.text .prose p { margin-bottom: 0.8em; }
+
+/* Instagram */
+.insta { max-width: 36em; }
+.insta h2 { font-size: clamp(28px, 4vw, 38px); margin-bottom: 12px; }
+
+footer { padding-block: 72px 40px; }
+footer p { margin: 0; }
+
+/* Lightbox */
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(8, 14, 20, 0.96); display: none; grid-template-rows: auto 1fr auto; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+.lb.open { display: grid; }
+.lb-top, .lb-bot { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px max(20px, env(safe-area-inset-left, 0px)); }
+.lb-stage { display: grid; place-items: center; min-height: 0; padding: 0 12px; }
+.lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.lb button { background: none; border: 1px solid #3a4d5c; color: var(--mist); font: inherit; font-size: 16px; padding: 8px 16px; cursor: pointer; border-radius: 3px; }
+.lb button:hover { border-color: var(--logo-gold); color: var(--logo-gold); }
+.lb-count { color: var(--soft); font-size: 15px; }
+.lb-nav { display: flex; gap: 10px; }
+
+@media (max-width: 760px) {
+  .two { grid-template-columns: 1fr; gap: 32px; }
+  .solo, .solo.flip { grid-template-columns: 1fr; align-items: start; }
+  .solo.flip .ph-wrap { order: 0; }
+  body { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#work">My work</a>
+      <a href="#instagram">Instagram</a>
+    </nav>
+    <img class="logo" src="img/logo.jpg" alt="Sardar Mamlin's logo: a one-line drawing of a head with glasses, and the letters sm in yellow script" width="1598" height="806">
+  </div>
+</div>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+      <div class="intro">
+        <h1>Hi, I'm Sardar.</h1>
+        <p>I'm a senior in high school, and this is my portfolio for media design class. It has four of my projects: two photo series, a portrait I drew on the computer, and a collage.</p>
+      </div>
+      <div class="two">
+        <div>
+          <h2>My mission</h2>
+          <p>I want to make work that gets people to stop and really look at the places and people around them.</p>
+        </div>
+        <div>
+          <h2>My goals</h2>
+          <ul>
+            <li>Get better at photography, illustration and layout.</li>
+            <li>Keep studying media and design after high school.</li>
+            <li>Put together a portfolio I can show to schools and clients.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <svg class="line" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C 180 44, 420 52, 700 38 S 1060 8, 1200 30"/></svg>
+  </section>
+
+  <section id="work">
+    <div class="wrap work-intro">
+      <h2>My work</h2>
+      <p>Jump to a project: <a href="#uly-dala">Uly Dala</a>, <a href="#concrete-green">Between Concrete and Green</a>, <a href="#portrait">Portrait Illustration</a>, <a href="#gotham">Gotham Collage</a>. Click any picture to see it bigger.</p>
+    </div>
+  </section>
+
+  <section class="collection" id="uly-dala">
+    <div class="wrap">
+      <header>
+        <h3>“Uly Dala” photo series</h3>
+        <p class="small">10 photos</p>
+        <p>Astana in the last light of the day, when the glass towers turn gold.</p>
+      </header>
+      <div class="gallery" data-collection="Uly Dala">
+        <figure style="--r:1.505"><button class="ph" type="button"><img src="img/u01.jpg" width="760" height="505" loading="lazy" alt="Apartment building with a green roof behind leaves"></button></figure>
+        <figure style="--r:0.664"><button class="ph" type="button"><img src="img/u02.jpg" width="457" height="688" loading="lazy" alt="Street lamp beside a tall classical building"></button></figure>
+        <figure style="--r:1.507"><button class="ph" type="button"><img src="img/u03.jpg" width="651" height="432" loading="lazy" alt="A white curved modern building"></button></figure>
+        <figure style="--r:1.51"><button class="ph" type="button"><img src="img/u04.jpg" width="631" height="418" loading="lazy" alt="Escalators under a vaulted, patterned ceiling"></button></figure>
+        <figure style="--r:1.507"><button class="ph" type="button"><img src="img/u05.jpg" width="1004" height="666" loading="lazy" alt="Two lion statues in front of a glass building"></button></figure>
+        <figure style="--r:1.51"><button class="ph" type="button"><img src="img/u06.jpg" width="637" height="422" loading="lazy" alt="Lion statues with a golden-topped tower in the distance"></button></figure>
+        <figure style="--r:1.511"><button class="ph" type="button"><img src="img/u07.jpg" width="625" height="414" loading="lazy" alt="A tall building along a street lined with trees"></button></figure>
+        <figure style="--r:1.512"><button class="ph" type="button"><img src="img/u08.jpg" width="739" height="489" loading="lazy" alt="Residential towers with the sun behind them"></button></figure>
+        <figure style="--r:0.662"><button class="ph" type="button"><img src="img/u09.jpg" width="486" height="734" loading="lazy" alt="A blue glass tower seen from below"></button></figure>
+        <figure style="--r:1.505"><button class="ph" type="button"><img src="img/u10.jpg" width="1028" height="683" loading="lazy" alt="Three towers rising into a clear sky"></button></figure>
+      </div>
+      <details class="text">
+        <summary><span class="when-closed">Read what I wrote for this series</span><span class="when-open">Hide the text</span></summary>
+        <div class="prose">
+          <p>The sun begins to fall, slowly, almost reluctantly, behind the city.</p>
+          <p>For a moment, Astana seems to forget what time it is. The glass towers turn gold. Concrete walls soften beneath the evening light. Windows catch the last fragments of the sun and return them to the streets, as if the city itself is glowing from within.</p>
+          <p>I walk without a destination.</p>
+          <p>There is something strange about this place. The buildings rise from the steppe like they have always belonged here, yet they still seem impossibly new. Their sharp edges, enormous windows and unfamiliar shapes stand against a horizon that stretches far beyond them. A city reaching upward, surrounded by a land that seems to have no end.</p>
+          <p>I stop beneath a tower and look up.</p>
+          <p>The sky is enormous.</p>
+          <p>Perhaps that is what makes Astana feel different. No matter how high its buildings rise, they cannot escape the steppe. The horizon remains. The wind remains. The light moves across the city just as it once moved across the grasslands.</p>
+          <p>And then, for a few minutes, everything becomes the same colour.</p>
+          <p>Gold covers the glass. Gold settles on the roads. Gold traces the edges of buildings and disappears into the distance.</p>
+          <p>I take a photograph.</p>
+          <p>Not because the city looks perfect, but because, for that brief moment, it feels whole.</p>
+          <p>Modern and ancient. Concrete and grass. Ambition and stillness.</p>
+          <p>The sun continues to descend.</p>
+          <p>Tomorrow, the buildings will look different. The streets will be busier. The sky will be colder. But tonight, beneath this fading light, Astana feels suspended between what it was and what it is becoming.</p>
+          <p>A city on the steppe.<br>A city beneath an endless sky.<br>Uly Dala.</p>
+        </div>
+      </details>
+    </div>
+    <svg class="line" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 260 6, 520 12, 760 34 S 1100 54, 1200 22"/></svg>
+  </section>
+
+  <section class="collection" id="concrete-green">
+    <div class="wrap">
+      <header>
+        <h3>“Between Concrete and Green” photo series</h3>
+        <p class="small">9 photos</p>
+        <p>Parks, gardens and tall grass between the glass towers.</p>
+      </header>
+      <div class="gallery" data-collection="Between Concrete and Green">
+        <figure style="--r:1.505"><button class="ph" type="button"><img src="img/g01.jpg" width="656" height="436" loading="lazy" alt="Pink hydrangeas"></button></figure>
+        <figure style="--r:1.507"><button class="ph" type="button"><img src="img/g02.jpg" width="627" height="416" loading="lazy" alt="White hydrangeas in a flower bed"></button></figure>
+        <figure style="--r:1.505"><button class="ph" type="button"><img src="img/g03.jpg" width="635" height="422" loading="lazy" alt="Tall grasses in front of trees and a building"></button></figure>
+        <figure style="--r:1.507"><button class="ph" type="button"><img src="img/g04.jpg" width="639" height="424" loading="lazy" alt="Pale feathery grass beside birch trunks"></button></figure>
+        <figure style="--r:1.507"><button class="ph" type="button"><img src="img/g05.jpg" width="755" height="501" loading="lazy" alt="A person sitting on a bench in a park with towers behind"></button></figure>
+        <figure style="--r:0.664"><button class="ph" type="button"><img src="img/g06.jpg" width="484" height="729" loading="lazy" alt="A gravel path through a garden toward tall buildings"></button></figure>
+        <figure style="--r:1.507"><button class="ph" type="button"><img src="img/g07.jpg" width="642" height="426" loading="lazy" alt="Purple coneflowers among grasses"></button></figure>
+        <figure style="--r:1.505"><button class="ph" type="button"><img src="img/g08.jpg" width="626" height="416" loading="lazy" alt="A single pink coneflower with green leaves"></button></figure>
+        <figure style="--r:1.508"><button class="ph" type="button"><img src="img/g09.jpg" width="974" height="646" loading="lazy" alt="A field of marigolds and red flowers"></button></figure>
+      </div>
+      <details class="text">
+        <summary><span class="when-closed">Read what I wrote for this series</span><span class="when-open">Hide the text</span></summary>
+        <div class="prose">
+          <p>At first, I notice the buildings.</p>
+          <p>They are impossible not to notice. They rise above the streets in glass and steel, their surfaces reflecting the sky, their silhouettes cutting into the horizon. Everything seems deliberate: constructed, measured, placed exactly where it is supposed to be.</p>
+          <p>Then I notice the trees.</p>
+          <p>A row of them stands between two buildings. Grass grows along the pavement. A small garden opens beneath a wall of glass. Somewhere between the traffic and the towers, a bird disappears into the branches.</p>
+          <p>The city has made room for something that does not follow its rules.</p>
+          <p>Trees do not grow in straight lines. Grass does not respect borders. Leaves move with the wind, shadows change throughout the day, and every season leaves a different version of itself behind.</p>
+          <p>Perhaps that is why these spaces feel so important.</p>
+          <p>Astana is a city constantly reaching toward the future, but its green spaces seem to pull it back toward something older. They soften the concrete without hiding it. They interrupt the symmetry of the buildings and give the city somewhere to breathe.</p>
+          <p>I walk through a park surrounded by towers.</p>
+          <p>For a moment, the city seems quieter.</p>
+          <p>I can still see the glass facades beyond the trees. I can still hear the distant traffic. Nothing has disappeared. Nature has simply found a place among it.</p>
+          <p>Maybe this is what a modern city should be: not a choice between concrete and green, between progress and nature, but a conversation between them.</p>
+          <p>A tree beneath a skyscraper.<br>Grass beside a boulevard.<br>A garden surrounded by glass.</p>
+        </div>
+      </details>
+    </div>
+    <svg class="line" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 C 220 54, 470 8, 720 26 S 1040 50, 1200 14"/></svg>
+  </section>
+
+  <section class="collection" id="portrait">
+    <div class="wrap">
+      <div class="solo">
+        <div class="ph-wrap gallery" data-collection="Portrait Illustration" style="display:block">
+          <button class="ph" type="button"><img src="img/portrait.jpg" width="820" height="1022" loading="lazy" alt="A flat-colour digital portrait with dark curly hair and a checked jacket on a deep red background, with a line of text across the top"></button>
+        </div>
+        <header>
+          <h3>Portrait Illustration</h3>
+          <p class="small">Digital illustration</p>
+          <p>A portrait I drew in flat shapes on a deep red background, with a line of text across the top.</p>
+        </header>
+      </div>
+    </div>
+    <svg class="line" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 C 240 50, 500 46, 780 20 S 1080 6, 1200 36"/></svg>
+  </section>
+
+  <section class="collection" id="gotham">
+    <div class="wrap">
+      <div class="solo flip">
+        <header>
+          <h3>Gotham Collage</h3>
+          <p class="small">Digital collage</p>
+          <p>Eight angled panels of a city at night, covered with a halftone dot pattern on a dark red background.</p>
+        </header>
+        <div class="ph-wrap gallery" data-collection="Gotham Collage" style="display:block">
+          <button class="ph" type="button"><img src="img/collage.jpg" width="876" height="1220" loading="lazy" alt="A collage of eight angled comic-style panels showing a night city, with a halftone dot pattern over a dark red background"></button>
+        </div>
+      </div>
+    </div>
+    <svg class="line" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C 280 8, 560 14, 820 40 S 1100 50, 1200 18"/></svg>
+  </section>
+
+  <section id="instagram">
+    <div class="wrap insta">
+      <h2>I also designed an Instagram profile</h2>
+      <p>I made the design for the <a href="https://www.instagram.com/impact.ir_org?srtk=MTRuNnVtaXkzOHB5cw==" target="_blank" rel="noopener">impact.ir_org</a> profile. You can see it on Instagram.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="small">Sardar Mamlin, 2026. Made for media design class. <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lb-top">
+    <span class="lb-count" id="lbCount"></span>
+    <button type="button" id="lbClose">Close</button>
+  </div>
+  <div class="lb-stage"><img id="lbImg" alt=""></div>
+  <div class="lb-bot">
+    <span class="lb-count" id="lbName"></span>
+    <div class="lb-nav"><button type="button" id="lbPrev" aria-label="Previous image">Back</button><button type="button" id="lbNext" aria-label="Next image">Next</button></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lb'), img = document.getElementById('lbImg');
+  var count = document.getElementById('lbCount'), name = document.getElementById('lbName');
+  var prev = document.getElementById('lbPrev'), next = document.getElementById('lbNext'), closeBtn = document.getElementById('lbClose');
+  var items = [], idx = 0, label = '', opener = null;
+
+  function show() {
+    var el = items[idx].querySelector('img');
+    img.src = el.currentSrc || el.src; img.alt = el.alt;
+    name.textContent = label;
+    count.textContent = items.length > 1 ? (idx + 1) + ' of ' + items.length : '';
+    var multi = items.length > 1; prev.hidden = !multi; next.hidden = !multi;
+  }
+  function open(btn) {
+    var g = btn.closest('.gallery');
+    items = Array.prototype.slice.call(g.querySelectorAll('.ph'));
+    idx = items.indexOf(btn); label = g.getAttribute('data-collection') || '';
+    opener = btn; show(); lb.classList.add('open'); closeBtn.focus();
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    lb.classList.remove('open'); document.body.style.overflow = '';
+    if (opener) opener.focus();
+  }
+  function step(d) { if (items.length > 1) { idx = (idx + d + items.length) % items.length; show(); } }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ph');
+    if (b) open(b);
+  });
+  closeBtn.addEventListener('click', close);
+  prev.addEventListener('click', function () { step(-1); });
+  next.addEventListener('click', function () { step(1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-stage')) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
+  });
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+  });
+})();
+</script>
+
+</body></html>
